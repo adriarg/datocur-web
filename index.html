@@ -139,7 +139,7 @@ footer p+p{margin-top:8px}
 /* botón fijo abajo en móvil */
 .fijo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);color:var(--crema);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s}
 .fijo.ver{transform:none}
-.fijo .boton{font-size:16px;padding:12px 18px;box-shadow:0 4px 0 var(--coral-osc)}
+.fijo .boton{white-space:nowrap;font-size:16px;padding:12px 18px;box-shadow:0 4px 0 var(--coral-osc)}
 .fijo b{font-size:20px}
 @media(min-width:860px){.fijo{display:none}body{padding-bottom:0}}
 
@@ -149,6 +149,20 @@ footer p+p{margin-top:8px}
 .estilos{padding-top:0}
 .estilos .fila .movil{width:min(170px,42vw)}
 @media(min-width:860px){.estilos .fila{flex-wrap:wrap}}
+/* números */
+.numeros{background:var(--tinta);color:var(--crema);padding:44px 0}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media(min-width:860px){.cifras{grid-template-columns:repeat(4,1fr)}}
+.cifras div{background:#2b251d;border-radius:18px;padding:18px 16px}
+.cifras b{display:block;font-size:clamp(28px,7vw,40px);font-weight:900;color:var(--amarillo);line-height:1.05}
+.cifras span{font-size:14.5px;color:#e6dccb;display:block;margin-top:6px}
+.numeros .letra{color:#b9ae9d}
+.enlace2{display:inline-block;margin-left:6px;font-weight:800;font-size:16px;color:var(--tinta);margin-top:14px}
+/* muestra */
+.muestra{background:#fff}
+.muestra .ficha{box-shadow:10px 10px 0 var(--coral);text-align:left}
+.muestra .boton{background:var(--tinta);box-shadow:0 6px 0 #000;width:100%}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -168,14 +182,29 @@ footer p+p{margin-top:8px}
       <h1>Le escribes un tema.<br><span class="marca-txt">Claude te devuelve el reel terminado.</span></h1>
       <p class="sub">Guion, voz, animación, música, portada y texto del post. Y, si quieres, se publica solo cada día en Instagram, TikTok y YouTube. Tú solo escribes una frase y das el ok.</p>
       <a class="boton" href="#precio" data-comprar>Lo quiero por 9,99 € →</a>
-      <p class="nota">Precio de lanzamiento: 9,99 €, pago único. Lo descargas al momento.</p>
+      <a class="enlace2" href="#muestra" data-ver-muestra>o prueba antes la muestra ↓</a>
+      <p class="nota">9,99 €, pago único · Lo descargas al momento · <b>14 días para devolverlo</b> si no te convence.</p>
       <div class="pastillas"><span>🎙️ Voz</span><span>🎬 Animación</span><span>🎵 Música</span><span>🖼️ Portada</span><span>📅 Publicación</span></div>
     </div>
     <div class="movil">
-      <span class="sello">Hecho por Claude</span>
-      <video id="v-heroe" src="demo-avion.mp4" poster="demo-avion.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de muestra hecho con el sistema"></video>
+      <span class="sello">28.021 vistas</span>
+      <video id="v-heroe" src="demo-teatro.mp4" poster="demo-teatro.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de muestra hecho con el sistema"></video>
       <button class="sonar" type="button" data-sonido="v-heroe">🔊 Con sonido</button>
     </div>
+  </div>
+</section>
+
+<section class="numeros">
+  <div class="env">
+    <h2>Los números de <span style="color:var(--amarillo)">@datocur</span></h2>
+    <p class="sub" style="color:#cfc5b6">Nuestra cuenta se hace sola con esta misma carpeta. Yo solo escribo el tema y digo «ok».</p>
+    <div class="cifras">
+      <div><b>137.000</b><span>vistas en 4 semanas entre Instagram, TikTok y YouTube</span></div>
+      <div><b>28.021</b><span>vistas en un solo reel, el de las colas del baño</span></div>
+      <div><b>14.624</b><span>vistas y 71 guardados en el del ojo dominante</span></div>
+      <div><b>1 al día</b><span>vídeos publicados solos desde el 20 de noviembre</span></div>
+    </div>
+    <p class="letra">Datos de Buffer del 20 nov al 18 dic de 2026. Son los números de nuestra cuenta, no una promesa: lo que crezca la tuya depende de tus temas y de las redes.</p>
   </div>
 </section>
 
@@ -212,8 +241,9 @@ footer p+p{margin-top:8px}
     <h2>Vídeos hechos con <span style="color:var(--amarillo)">esta misma carpeta</span></h2>
     <p class="sub">Hechos de principio a fin por Claude con este sistema, para la cuenta @datocur. Toca uno para verlo con sonido.</p>
     <div class="fila">
+      <figure><div class="movil"><video id="v4" src="demo-teatro.mp4" poster="demo-teatro.jpg" playsinline preload="none" controls aria-label="Las colas del baño en el teatro"></video></div><figcaption>Las colas del baño · 28.021 vistas</figcaption></figure>
       <figure><div class="movil"><video id="v2" src="demo-mando.mp4" poster="demo-mando.jpg" playsinline preload="none" controls aria-label="La luz invisible del mando de la tele"></video></div><figcaption>La luz invisible del mando</figcaption></figure>
-      <figure><div class="movil"><video id="v3" src="demo-ojo.mp4" poster="demo-ojo.jpg" playsinline preload="none" controls aria-label="¿Cuál es tu ojo dominante?"></video></div><figcaption>¿Cuál es tu ojo dominante?</figcaption></figure>
+      <figure><div class="movil"><video id="v3" src="demo-ojo.mp4" poster="demo-ojo.jpg" playsinline preload="none" controls aria-label="¿Cuál es tu ojo dominante?"></video></div><figcaption>Tu ojo dominante · 14.624 vistas</figcaption></figure>
       <figure><div class="movil"><video id="v1" src="demo-avion.mp4" poster="demo-avion.jpg" playsinline preload="none" controls aria-label="¿Carga más rápido el móvil en modo avión?"></video></div><figcaption>¿Carga más rápido en modo avión?</figcaption></figure>
     </div>
   </div>
@@ -293,6 +323,24 @@ footer p+p{margin-top:8px}
   </div>
 </section>
 
+<section class="muestra" id="muestra" data-muestra-bloque>
+  <div class="env">
+    <h2 style="text-align:center">¿Quieres probar antes?</h2>
+    <div class="ficha">
+      <span class="lanz" style="background:var(--tinta)">Muestra · 0 €</span>
+      <h3 style="margin-top:14px;font-size:24px">La fórmula con la que Claude escribe los guiones de @datocur</h3>
+      <ul>
+        <li>El prompt para copiar y pegar en Claude</li>
+        <li>Un guion de ejemplo, frase a frase</li>
+        <li>10 ganchos para rellenar con tu tema</li>
+        <li>Funciona con cualquier plan de Claude</li>
+      </ul>
+      <a class="boton" href="#muestra" data-muestra>Quiero la muestra →</a>
+      <p class="letra">Te la mandamos a tu correo. Es solo el guion: la voz, la animación, la música y la publicación van en la carpeta completa.</p>
+    </div>
+  </div>
+</section>
+
 <section class="precio" id="precio">
   <div class="env">
     <h2 style="text-align:center">Tu piloto automático de reels</h2>
@@ -306,9 +354,10 @@ footer p+p{margin-top:8px}
         <li>Robot de publicación automática</li>
         <li>Guía de 4 pasos para empezar hoy</li>
         <li>Úsalo para tus cuentas o las de tus clientes</li>
+        <li><b>14 días para devolverlo si no te convence</b></li>
       </ul>
       <a class="boton" href="#precio" data-comprar>Comprar por 9,99 € →</a>
-      <p class="letra">Descarga inmediata en un archivo zip. Si el archivo no funciona o no es lo que se describe aquí, escríbeme y lo arreglo.</p>
+      <p class="letra">Descarga inmediata en un archivo zip. Tienes 14 días: si no te convence, escríbeme y te devuelvo el dinero, sin preguntas. Y si el archivo no funciona, lo arreglo.</p>
       <p class="necesitas"><b>Lo que necesitas:</b> Claude con plan Pro o superior (desde 20 $/mes) y ElevenLabs de pago (desde 5 $/mes), en un ordenador Windows o Mac. Buffer y GitHub, opcionales (con su plan básico basta).</p>
     </div>
   </div>
@@ -317,6 +366,8 @@ footer p+p{margin-top:8px}
 <section>
   <div class="env" style="max-width:760px">
     <h2>Preguntas</h2>
+    <details><summary>¿Y si no me convence?</summary><p>Tienes 14 días desde la compra. Me escribes desde «Contact» en la tienda de Payhip y te devuelvo el dinero.</p></details>
+    <details data-muestra-bloque><summary>¿Puedo probar algo antes de comprar?</summary><p>Sí: llévate la <a href="#muestra">muestra</a> con la fórmula de los guiones. Te la mandamos al correo y funciona con cualquier plan de Claude.</p></details>
     <details><summary>¿Tengo que saber animar o programar?</summary><p>No. Hablas con Claude en tu idioma y él hace el resto. Si algo falla, lo arregla él.</p></details>
     <details><summary>¿Cuánto tarda cada vídeo?</summary><p>Entre 30 y 90 minutos, según el tema y tu ordenador. Trabaja solo: puedes hacer otra cosa mientras tanto.</p></details>
     <details><summary>¿De qué temas puede hacer vídeos?</summary><p>De lo que quieras: datos curiosos, ciencia, historia, tu negocio… Le dices de qué va tu cuenta al configurarlo.</p></details>
@@ -337,7 +388,7 @@ footer p+p{margin-top:8px}
   </div>
 </footer>
 
-<div class="fijo" id="fijo"><span><b>9,99 €</b> · pago único</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
+<div class="fijo" id="fijo"><span><b>9,99 €</b> · 14 días para devolverlo</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
 
 <script>
 // Muestras de estilos: se reproducen solas (sin sonido) solo cuando se ven
@@ -347,6 +398,15 @@ document.querySelectorAll("video[data-auto]").forEach(v => io.observe(v));
 // Enlace de compra de Payhip: cámbialo aquí y vale para todos los botones
 const PAYHIP = "https://payhip.com/b/Mky8W";
 if (PAYHIP) document.querySelectorAll("[data-comprar]").forEach(a => a.href = PAYHIP);
+
+// Muestra (producto de 0 € en Payhip, que pide el correo). Sin enlace, la sección no se enseña.
+const MUESTRA = "";
+if (MUESTRA) document.querySelectorAll("[data-muestra]").forEach(a => a.href = MUESTRA);
+else document.querySelectorAll("[data-muestra-bloque], [data-ver-muestra]").forEach(el => el.hidden = true);
+
+// Contador de visitas privado (Cloudflare Web Analytics): solo lo vemos nosotros, en su panel.
+const CF_TOKEN = "";
+if (CF_TOKEN) { const sc = document.createElement("script"); sc.defer = true; sc.src = "https://static.cloudflareinsights.com/beacon.min.js"; sc.dataset.cfBeacon = JSON.stringify({token: CF_TOKEN}); document.head.appendChild(sc); }
 
 // Botón de sonido del vídeo principal
 document.querySelectorAll("[data-sonido]").forEach(b => b.addEventListener("click", () => {
