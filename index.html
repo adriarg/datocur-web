@@ -50,11 +50,11 @@ h3{font-size:20px;font-weight:800;margin-bottom:6px}
 
 /* portada */
 .heroe{padding-top:40px}
-.heroe .env{display:grid;gap:36px;align-items:center}
+.heroe .env,.nueva .env{display:grid;gap:36px;align-items:center}
 .heroe p.sub{margin:18px 0 26px}
 .pastillas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pastillas span{background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
-@media(min-width:860px){.heroe .env{grid-template-columns:1.15fr .85fr}}
+@media(min-width:860px){.heroe .env,.nueva .env{grid-template-columns:1.15fr .85fr}}
 
 /* móvil con vídeo */
 .movil{position:relative;width:min(300px,78vw);margin:0 auto;aspect-ratio:9/16;border-radius:38px;background:#000;padding:10px;box-shadow:var(--sombra),0 0 0 3px var(--tinta)}
@@ -156,7 +156,7 @@ footer p+p{margin-top:8px}
 .cifras div{background:#2b251d;border-radius:18px;padding:18px 16px}
 .cifras b{display:block;font-size:clamp(28px,7vw,40px);font-weight:900;color:var(--amarillo);line-height:1.05}
 .cifras span{font-size:14.5px;color:#e6dccb;display:block;margin-top:6px}
-.numeros .letra{color:#b9ae9d}
+.numeros .letra,.nueva .letra{color:#b9ae9d}
 .enlace2{display:inline-block;margin-left:6px;font-weight:800;font-size:16px;color:var(--tinta);margin-top:14px}
 /* muestra */
 .muestra{background:#fff}
@@ -183,7 +183,7 @@ footer p+p{margin-top:8px}
       <p class="sub">Guion, voz, animación, música, portada y texto del post. Y, si quieres, se publica solo cada día en Instagram, TikTok y YouTube. Tú solo escribes una frase y das el ok.</p>
       <a class="boton" href="#precio" data-comprar>Lo quiero por 9,99 € →</a>
       <a class="enlace2" href="#muestra" data-ver-muestra>o prueba antes la muestra ↓</a>
-      <p class="nota">9,99 €, pago único · Lo descargas al momento · <b>14 días para devolverlo</b> si no te convence.</p>
+      <p class="nota"><b>Oferta de lanzamiento:</b> 9,99 €, pago único · Lo descargas al momento · <b>14 días para devolverlo</b> si no te convence.</p>
       <div class="pastillas"><span>🎙️ Voz</span><span>🎬 Animación</span><span>🎵 Música</span><span>🖼️ Portada</span><span>📅 Publicación</span></div>
     </div>
     <div class="movil">
@@ -246,6 +246,17 @@ footer p+p{margin-top:8px}
       <figure><div class="movil"><video id="v3" src="demo-ojo.mp4" poster="demo-ojo.jpg" playsinline preload="none" controls aria-label="¿Cuál es tu ojo dominante?"></video></div><figcaption>Tu ojo dominante · 14.624 vistas</figcaption></figure>
       <figure><div class="movil"><video id="v1" src="demo-avion.mp4" poster="demo-avion.jpg" playsinline preload="none" controls aria-label="¿Carga más rápido el móvil en modo avión?"></video></div><figcaption>¿Carga más rápido en modo avión?</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="demos nueva">
+  <div class="env">
+    <div>
+      <h2>Y ahora, <span style="color:var(--amarillo)">historias con personajes</span></h2>
+      <p class="sub">Lo más nuevo de @datocur: personajes que hablan, se mueven y cuentan una historia. También los hace Claude, de principio a fin.</p>
+      <p class="letra" style="font-size:16px">Estos personajes los hemos preparado aparte, para nuestra cuenta: no vienen en la carpeta.</p>
+    </div>
+    <figure><div class="movil"><video id="v5" src="demo-spoiler.mp4" poster="demo-spoiler.jpg" playsinline preload="none" controls aria-label="El amigo que te cuenta el final de la peli"></video></div></figure>
   </div>
 </section>
 
@@ -345,7 +356,7 @@ footer p+p{margin-top:8px}
   <div class="env">
     <h2 style="text-align:center">Tu piloto automático de reels</h2>
     <div class="ficha">
-      <span class="lanz">Precio de lanzamiento</span>
+      <span class="lanz">Oferta de lanzamiento</span>
       <p class="cifra">9,99 €</p><p class="unico">pago único</p>
       <ul>
         <li>La carpeta completa lista para Claude</li>
@@ -388,7 +399,7 @@ footer p+p{margin-top:8px}
   </div>
 </footer>
 
-<div class="fijo" id="fijo"><span><b>9,99 €</b> · 14 días para devolverlo</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
+<div class="fijo" id="fijo"><span><b>Oferta: 9,99 €</b> · 14 días para devolverlo</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
 
 <script>
 // Muestras de estilos: se reproducen solas (sin sonido) solo cuando se ven

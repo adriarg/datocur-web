@@ -15,8 +15,9 @@ h1{font-size:22px;margin:4px 0 14px}
 #rejilla{display:grid;gap:16px}
 @media(min-width:860px){#rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}main{padding:24px 20px 48px}}
 .dia{background:var(--hoja);border:1px solid var(--raya);border-radius:14px;padding:12px;min-width:0}
-.dia h2{font-size:20px;margin:0 0 10px}
-.dia h2 span{font-weight:400;color:var(--suave)}
+.dia h2{font-size:23px;line-height:1.2;margin:-12px -12px 14px;padding:14px 12px;border-radius:13px 13px 0 0;background:#2447c8;color:#fff}
+.dia h2 span{font-weight:600;font-size:18px}
+.dia.hoy h2{background:#ffc526;color:#171b21}
 .dia ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dia li{display:flex;flex-direction:column;min-width:0}
 .hora{font-weight:700;font-size:17px;margin:0 0 6px;font-variant-numeric:tabular-nums}
@@ -101,7 +102,7 @@ const pon=(id,accion)=>{ // Programar | Desprogramar | Eliminar
 const caduca=()=>{const a=ahora();VIDEOS=VIDEOS.filter(v=>v.cuando>a||void(ficha(v.id)&&quita(ficha(v.id))))}; // lo ya publicado no se enseña
 const pinta=()=>{
   caduca();
-  $('#rejilla').innerHTML=[...new Set(VIDEOS.map(v=>v.cuando.slice(0,10)))].map(dia=>`<section class="dia"><h2>${fecha(dia)}</h2><ul>${VIDEOS.filter(v=>v.cuando.startsWith(dia)).map(v=>`<li data-id="${esc(v.id)}"><p class="hora">${v.cuando.slice(11)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button></div><h3>${esc(v.nombre)}</h3><div class="acciones"></div></li>`).join('')}</ul></section>`).join('');
+  $('#rejilla').innerHTML=[...new Set(VIDEOS.map(v=>v.cuando.slice(0,10)))].map(dia=>`<section class="dia${dia===ahora().slice(0,10)?' hoy':''}"><h2>${fecha(dia)}</h2><ul>${VIDEOS.filter(v=>v.cuando.startsWith(dia)).map(v=>`<li data-id="${esc(v.id)}"><p class="hora">${v.cuando.slice(11)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button></div><h3>${esc(v.nombre)}</h3><div class="acciones"></div></li>`).join('')}</ul></section>`).join('');
   VIDEOS.forEach(v=>pon(v.id,v.aprobado?'Programar':'Desprogramar'));
   const ojo=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);try{e.target.src=URL.createObjectURL(new Blob([await abre(e.target.dataset.foto)],{type:'image/jpeg'}))}catch{}}),{rootMargin:'3000px'});
   document.querySelectorAll('[data-foto]').forEach(i=>ojo.observe(i));
