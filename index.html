@@ -138,6 +138,11 @@ footer p+p{margin-top:8px}
 
 /* botón fijo abajo en móvil */
 .aqui{font-size:clamp(26px,8vw,36px);font-weight:900;color:var(--amarillo);white-space:nowrap}
+.cuenta{background:var(--tinta);color:var(--crema);border-radius:18px;padding:14px 18px;margin:0 0 18px;text-align:center;max-width:440px}
+.cuenta b{color:var(--amarillo)}
+.reloj{font-size:clamp(26px,8vw,36px);font-weight:900;color:var(--amarillo);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cifra s{display:block;font-size:.42em;color:var(--gris)}
+html.oferta [data-base],html:not(.oferta) [data-oferta]{display:none!important}
 .fijo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);color:var(--crema);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s}
 .fijo.ver{transform:none}
 .fijo .boton{white-space:nowrap;font-size:16px;padding:12px 18px;box-shadow:0 4px 0 var(--coral-osc)}
@@ -165,6 +170,24 @@ footer p+p{margin-top:8px}
 .muestra .boton{background:var(--tinta);box-shadow:0 6px 0 #000;width:100%}
 [hidden]{display:none!important}
 </style>
+<script>
+// Oferta de miércoles 00:00 a domingo 23:59, hora de Madrid. Tiene que coincidir con la rebaja de Payhip (Marketing > Run Sales).
+// shortcut: la semana del cambio de hora (marzo y octubre) el reloj se desvía 1 h hasta el domingo; el cambio de precio no.
+function quedaOferta() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const dia = ["Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(p.weekday);
+  return dia < 0 ? 0 : (5 - dia) * 86400 - p.hour * 3600 - p.minute * 60 - p.second;
+}
+function reloj() {
+  const q = quedaOferta(), d = Math.floor(q / 86400);
+  document.documentElement.classList.toggle("oferta", q > 0);
+  const h = [q % 86400 / 3600, q % 3600 / 60, q % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
+  document.querySelectorAll("[data-reloj]").forEach(e => e.textContent = (d ? d + (d > 1 ? " días " : " día ") : "") + h);
+}
+reloj();
+document.addEventListener("DOMContentLoaded", reloj);
+setInterval(reloj, 1000);
+</script>
 </head>
 <body>
 
@@ -182,9 +205,10 @@ footer p+p{margin-top:8px}
       <span class="etiqueta">Para Claude · Windows y Mac</span>
       <h1>Le escribes un tema.<br><span class="marca-txt">Claude te devuelve el reel terminado.</span></h1>
       <p class="sub">Guion, voz, animación, música, portada y texto del post. Y, si quieres, se publica solo cada día en Instagram, TikTok y YouTube. Tú solo escribes una frase y das el ok.</p>
-      <a class="boton" href="#precio" data-comprar>Lo quiero por 9,99 € →</a>
+      <div class="cuenta"><div data-oferta><p>Oferta hasta el <b>domingo a medianoche</b>. Termina en:</p><p class="reloj" data-reloj role="timer"></p></div><p data-base>Próxima oferta: <b>el miércoles</b></p></div>
+      <a class="boton" href="#precio" data-comprar>Lo quiero por <span data-oferta>9,99 €</span><span data-base>39,99 €</span> →</a>
       <a class="enlace2" href="#muestra" data-ver-muestra>o prueba antes la muestra ↓</a>
-      <p class="nota">9,99 €, pago único · Lo descargas al momento · <b>14 días de garantía</b> si no te funciona (<a href="#garantia">condiciones</a>).</p>
+      <p class="nota"><span data-oferta><s>39,99 €</s> 9,99 €</span><span data-base>39,99 €</span>, pago único · Lo descargas al momento · <b>14 días de garantía</b> si no te funciona (<a href="#garantia">condiciones</a>).</p>
       <div class="pastillas"><span>🎙️ Voz</span><span>🎬 Animación</span><span>🎵 Música</span><span>🖼️ Portada</span><span>📅 Publicación</span></div>
     </div>
     <div class="movil">
@@ -357,8 +381,8 @@ footer p+p{margin-top:8px}
   <div class="env">
     <h2 style="text-align:center">Tu piloto automático de reels</h2>
     <div class="ficha">
-      <span class="lanz">Todos los días a este precio</span>
-      <p class="cifra">9,99 €</p><p class="unico">pago único</p>
+      <span class="lanz" data-oferta>Oferta hasta el domingo</span>
+      <p class="cifra" data-oferta><s>39,99 €</s> 9,99 €</p><p class="cifra" data-base>39,99 €</p><p class="unico">pago único</p>
       <ul>
         <li>La carpeta completa lista para Claude</li>
         <li>Motor de vídeo, estilo y vídeo de ejemplo</li>
@@ -368,7 +392,8 @@ footer p+p{margin-top:8px}
         <li>Úsalo para tus cuentas o las de tus clientes</li>
         <li><b>14 días de garantía si no te funciona</b></li>
       </ul>
-      <a class="boton" href="#precio" data-comprar>Comprar por 9,99 € →</a>
+      <div class="cuenta"><div data-oferta><p>Oferta hasta el <b>domingo a medianoche</b>. Termina en:</p><p class="reloj" data-reloj role="timer"></p></div><p data-base>Próxima oferta: <b>el miércoles</b></p></div>
+      <a class="boton" href="#precio" data-comprar>Comprar por <span data-oferta>9,99 €</span><span data-base>39,99 €</span> →</a>
       <p class="letra">Descarga inmediata en un archivo zip. Si en los primeros 14 días no te funciona, te ayudo a arreglarlo y, si no hay manera, te devuelvo el dinero. Mira las <a href="#garantia">condiciones de la garantía</a> antes de comprar.</p>
       <p class="necesitas"><b>Lo que necesitas:</b> Claude con plan Pro o superior (desde 20 $/mes) y ElevenLabs de pago (desde 5 $/mes), en un ordenador Windows o Mac. Buffer y GitHub, opcionales (con su plan básico basta).</p>
     </div>
@@ -400,7 +425,7 @@ footer p+p{margin-top:8px}
   </div>
 </footer>
 
-<div class="fijo" id="fijo"><span><b>9,99 €</b> · pago único</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
+<div class="fijo" id="fijo"><span data-oferta><s>39,99 €</s> <b>9,99 €</b> · hasta el domingo</span><span data-base><b>39,99 €</b> · pago único</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
 
 <script>
 // Muestras de estilos: se reproducen solas (sin sonido) solo cuando se ven
