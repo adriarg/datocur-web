@@ -20,10 +20,10 @@ li{display:flex;flex-direction:column}
 .marco{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--raya)}
 .marco img,.marco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .marco video{object-fit:contain;background:#000}
-.ver{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;color:#fff;font:600 14px system-ui}
-.ver svg{width:56px;height:56px;display:block;margin:0 auto;filter:drop-shadow(0 1px 5px #0009)}
-.ver b{display:block;margin-top:6px;text-shadow:0 1px 4px #000}
-.tic{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#0f7a43;display:none;pointer-events:none;z-index:1}
+.ver{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;color:#fff;font:600 14px system-ui;display:flex;align-items:flex-end;gap:8px;padding:8px;text-align:left}
+.ver svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 1px 5px #0009)}
+.ver b{padding-bottom:11px;text-shadow:0 1px 4px #000}
+.tic{position:absolute;right:8px;bottom:11px;width:34px;height:34px;border-radius:50%;background:#0f7a43;display:none;pointer-events:none;z-index:1}
 .si .tic{display:block}
 .tic svg{display:block;width:34px;height:34px}
 h2{font-size:15px;font-weight:600;line-height:1.3;margin:8px 0;overflow-wrap:anywhere}
@@ -41,8 +41,8 @@ h2{font-size:15px;font-weight:600;line-height:1.3;margin:8px 0;overflow-wrap:any
 .elige li>.boton{visibility:hidden}
 .elegir{display:none;position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;border-radius:10px;background:none;cursor:pointer}
 .elige .vale .elegir{display:block}
-.elige .tic{display:none}
-.elegir::after{content:"";position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#0007;box-shadow:0 0 4px #0009;box-sizing:border-box}
+.elige .tic,.elige .ver svg{display:none}
+.elegir::after{content:"";position:absolute;left:10px;bottom:10px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#0007;box-shadow:0 0 4px #0009;box-sizing:border-box}
 .elegir[aria-pressed=true]{box-shadow:inset 0 0 0 5px #2f7bff}
 .elegir[aria-pressed=true]::after{background:#2f7bff}
 .fallo{color:var(--mal);font-size:14px;margin:6px 0 0}
@@ -100,7 +100,7 @@ const pon=(id,accion)=>{ // Programar | Desprogramar | Eliminar
 const pinta=()=>{
   $('#rejilla').innerHTML=VIDEOS.map(v=>`<li data-id="${esc(v.id)}"><p class="cuando">${fecha(v.cuando)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button><button class="elegir" aria-pressed="false" aria-label="Elegir ${esc(v.nombre)}"></button></div><h2>${esc(v.nombre)}</h2><button class="boton" data-p>Programar</button></li>`).join('');
   VIDEOS.filter(v=>v.aprobado).forEach(v=>pon(v.id,'Programar'));barra();
-  const ojo=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);try{e.target.src=URL.createObjectURL(new Blob([await abre(e.target.dataset.foto)],{type:'image/jpeg'}))}catch{}}),{rootMargin:'600px'});
+  const ojo=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);try{e.target.src=URL.createObjectURL(new Blob([await abre(e.target.dataset.foto)],{type:'image/jpeg'}))}catch{}}),{rootMargin:'3000px'});
   document.querySelectorAll('[data-foto]').forEach(i=>ojo.observe(i));
 };
 const ver=async(li,v)=>{
