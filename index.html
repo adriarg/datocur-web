@@ -416,10 +416,6 @@ const MUESTRA = "";
 if (MUESTRA) document.querySelectorAll("[data-muestra]").forEach(a => a.href = MUESTRA);
 else document.querySelectorAll("[data-muestra-bloque], [data-ver-muestra]").forEach(el => el.hidden = true);
 
-// Contador de visitas privado (Cloudflare Web Analytics): solo lo vemos nosotros, en su panel.
-const CF_TOKEN = "";
-if (CF_TOKEN) { const sc = document.createElement("script"); sc.defer = true; sc.src = "https://static.cloudflareinsights.com/beacon.min.js"; sc.dataset.cfBeacon = JSON.stringify({token: CF_TOKEN}); document.head.appendChild(sc); }
-
 // Botón de sonido del vídeo principal
 document.querySelectorAll("[data-sonido]").forEach(b => b.addEventListener("click", () => {
   const v = document.getElementById(b.dataset.sonido);
@@ -446,5 +442,7 @@ const fijo = document.getElementById("fijo");
 const heroe = document.querySelector(".heroe .boton");
 new IntersectionObserver(([e]) => fijo.classList.toggle("ver", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroe);
 </script>
+<!-- Contador de visitas privado (Cloudflare Web Analytics). El código es público: solo sirve para contar. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "64ace07aa160433e96ce24b339e5cc6f"}'></script>
 </body>
 </html>
