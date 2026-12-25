@@ -10,47 +10,41 @@
 --suave:light-dark(#59626f,#a0a9b6);--raya:light-dark(#c9cfd8,#39414c);--si:light-dark(#0f7a43,#4fd08c);--mal:light-dark(#b3261e,#ff8a7a)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.4 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:16px 12px 130px}
+main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
 h1{font-size:22px;margin:4px 0 14px}
-#rejilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-@media(min-width:700px){#rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}main{padding:24px 20px 140px}}
-li{display:flex;flex-direction:column}
-.cuando{font-weight:700;font-size:15px;margin:0 0 6px}
-.cuando span{font-weight:400;color:var(--suave)}
+#rejilla{display:grid;gap:16px}
+@media(min-width:860px){#rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}main{padding:24px 20px 48px}}
+.dia{background:var(--hoja);border:1px solid var(--raya);border-radius:14px;padding:12px;min-width:0}
+.dia h2{font-size:20px;margin:0 0 10px}
+.dia h2 span{font-weight:400;color:var(--suave)}
+.dia ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dia li{display:flex;flex-direction:column;min-width:0}
+.hora{font-weight:700;font-size:17px;margin:0 0 6px;font-variant-numeric:tabular-nums}
 .marco{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--raya)}
 .marco img,.marco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .marco video{object-fit:contain;background:#000}
-.ver{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;color:#fff;font:600 14px system-ui;display:flex;align-items:flex-end;gap:8px;padding:8px;text-align:left}
+.si .marco:not(:has(video))::after{content:"";position:absolute;inset:0;background:#0f7a43a6;pointer-events:none}
+.ver{z-index:1;position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;color:#fff;font:600 14px system-ui;display:flex;align-items:flex-end;gap:8px;padding:8px;text-align:left}
 .ver svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 1px 5px #0009)}
 .ver b{padding-bottom:11px;text-shadow:0 1px 4px #000}
-.tic{position:absolute;right:8px;bottom:11px;width:34px;height:34px;border-radius:50%;background:#0f7a43;display:none;pointer-events:none;z-index:1}
-.si .tic{display:block}
+.tic{position:absolute;right:8px;bottom:11px;width:34px;height:34px;border-radius:50%;background:#0f7a43;border:2px solid #fff;box-sizing:content-box;display:none;pointer-events:none;z-index:1}
+.si .marco:not(:has(video)) .tic{display:block}
 .tic svg{display:block;width:34px;height:34px}
-h2{font-size:15px;font-weight:600;line-height:1.3;margin:8px 0;overflow-wrap:anywhere}
-.boton{margin-top:auto;min-height:46px;width:100%;padding:8px 12px;border:0;border-radius:8px;background:var(--tinta);color:var(--fondo);font:600 16px system-ui;cursor:pointer}
-.si .boton{background:none;color:var(--si);border:1px solid var(--si);cursor:default}
-.boton:disabled{opacity:1}
-.barra{position:fixed;inset:auto 0 0;z-index:3;background:var(--hoja);border-top:1px solid var(--raya);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.barra>div{max-width:976px;margin:0 auto;display:flex;gap:8px;align-items:center}
-.barra .boton{margin:0;font-size:15px;padding:8px 6px}
-.barra p{margin:0 auto 8px;max-width:976px;font-size:15px}
-.barra .mal{background:none;color:var(--mal);border:1px solid var(--mal)}
-.barra .mal.fuerte{background:#b3261e;color:#fff}
-.barra .boton:disabled{opacity:.45;cursor:default}
-.elige li:not(.vale){opacity:.35}
-.elige li>.boton{visibility:hidden}
-.elegir{display:none;position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;border-radius:10px;background:none;cursor:pointer}
-.elige .vale .elegir{display:block}
-.elige .tic,.elige .ver svg{display:none}
-.elegir::after{content:"";position:absolute;left:10px;bottom:10px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#0007;box-shadow:0 0 4px #0009;box-sizing:border-box}
-.elegir[aria-pressed=true]{box-shadow:inset 0 0 0 5px #2f7bff}
-.elegir[aria-pressed=true]::after{background:#2f7bff}
-.fallo{color:var(--mal);font-size:14px;margin:6px 0 0}
+h3{font-size:15px;font-weight:600;line-height:1.3;margin:8px 0;overflow-wrap:anywhere}
+.boton{min-height:46px;width:100%;padding:8px 12px;border:0;border-radius:8px;background:var(--tinta);color:var(--fondo);font:600 16px system-ui;cursor:pointer}
+.acciones{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.acciones .boton,.estado{flex:1 1 100%}
+.estado{min-height:46px;margin:0;display:grid;place-items:center;border-radius:8px;background:#0f7a43;color:#fff;font-weight:600}
+.acciones .menor{flex:1 1 auto;width:auto;min-height:44px;padding:6px 8px;font-size:14px;background:none;color:inherit;border:1px solid var(--raya)}
+.acciones .mal{color:var(--mal);border-color:var(--mal)}
+.acciones .seguro{background:#b3261e;color:#fff}
+.boton:disabled{opacity:.6;cursor:default}
+.fallo{color:var(--mal);font-size:14px;margin:6px 0 0;flex-basis:100%}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 form{max-width:420px}
 dialog{border:0;border-radius:12px;background:var(--hoja);color:var(--tinta);padding:20px;width:min(440px,calc(100% - 24px))}
 dialog::backdrop{background:#000a}
-dialog h2{font-size:19px;margin:0 0 8px}ol{padding-left:20px;margin:0 0 14px}li+li{margin-top:0}dialog li{display:list-item;margin:6px 0}
+dialog h2{font-size:19px;margin:0 0 8px}ol{padding-left:20px;margin:0 0 14px}dialog li{margin:6px 0}
 label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 input{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--raya);border-radius:8px;background:var(--fondo);color:inherit;font:16px system-ui;margin-bottom:12px}
 a{color:inherit}
@@ -61,9 +55,8 @@ a{color:inherit}
 <main>
 <h1>Mis vídeos</h1>
 <div id="aviso"></div>
-<ul id="rejilla"></ul>
+<div id="rejilla"></div>
 </main>
-<div class="barra" hidden></div>
 <dialog aria-labelledby="t"><form method="dialog">
 <h2 id="t">Conectar el botón (solo una vez)</h2>
 <ol>
@@ -90,19 +83,30 @@ const abre=async nombre=>{
   const r=await fetch(nombre,nombre==='datos.bin'?{cache:'no-cache'}:{});if(!r.ok)throw Error('red');
   const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},llave,b.slice(12));
 };
-const fecha=c=>{const d=new Date(c.replace(' ','T')).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'});return `${d[0].toUpperCase()+d.slice(1)} <span>· ${c.slice(11)}</span>`};
+const ahora=()=>new Date().toLocaleString('sv-SE',{timeZone:'Europe/Madrid'}).slice(0,16); // AAAA-MM-DD HH:MM
+const fecha=dia=>{
+  const d=new Date(dia+'T12:00Z'),f=o=>d.toLocaleDateString('es-ES',{timeZone:'UTC',...o}),faltan=Math.round((d-new Date(ahora().slice(0,10)+'T12:00Z'))/864e5);
+  const sem=f({weekday:'long'}),num=f({day:'numeric',month:'long'});
+  return faltan<2?`${faltan?'Mañana':'Hoy'} <span>· ${sem} ${num}</span>`:`${sem[0].toUpperCase()+sem.slice(1)} <span>· ${num}</span>`;
+};
 const ficha=id=>$(`[data-id="${CSS.escape(id)}"]`);
+const quita=li=>{const dia=li.closest('.dia');li.remove();if(!$('li',dia))dia.remove()};
+const BOTON=(a,c='')=>`<button class="boton ${c}" data-accion="${a}">${a}</button>`;
 const pon=(id,accion)=>{ // Programar | Desprogramar | Eliminar
   const li=ficha(id);if(!li)return;
-  if(accion==='Eliminar'){li.remove();return}
-  const si=accion==='Programar',b=$('.boton',li);li.classList.toggle('si',si);b.textContent=si?'Programado':'Programar';b.disabled=si;$('.fallo',li)?.remove();
+  if(accion==='Eliminar')return quita(li);
+  const si=accion==='Programar';li.classList.toggle('si',si);
+  $('.acciones',li).innerHTML=(si?'<p class="estado" role="status">Programado</p>'+BOTON('Desprogramar','menor'):BOTON('Programar'))+BOTON('Eliminar','menor mal');
 };
+const caduca=()=>{const a=ahora();VIDEOS=VIDEOS.filter(v=>v.cuando>a||void(ficha(v.id)&&quita(ficha(v.id))))}; // lo ya publicado no se enseña
 const pinta=()=>{
-  $('#rejilla').innerHTML=VIDEOS.map(v=>`<li data-id="${esc(v.id)}"><p class="cuando">${fecha(v.cuando)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button><button class="elegir" aria-pressed="false" aria-label="Elegir ${esc(v.nombre)}"></button></div><h2>${esc(v.nombre)}</h2><button class="boton" data-p>Programar</button></li>`).join('');
-  VIDEOS.filter(v=>v.aprobado).forEach(v=>pon(v.id,'Programar'));barra();
+  caduca();
+  $('#rejilla').innerHTML=[...new Set(VIDEOS.map(v=>v.cuando.slice(0,10)))].map(dia=>`<section class="dia"><h2>${fecha(dia)}</h2><ul>${VIDEOS.filter(v=>v.cuando.startsWith(dia)).map(v=>`<li data-id="${esc(v.id)}"><p class="hora">${v.cuando.slice(11)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button></div><h3>${esc(v.nombre)}</h3><div class="acciones"></div></li>`).join('')}</ul></section>`).join('');
+  VIDEOS.forEach(v=>pon(v.id,v.aprobado?'Programar':'Desprogramar'));
   const ojo=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);try{e.target.src=URL.createObjectURL(new Blob([await abre(e.target.dataset.foto)],{type:'image/jpeg'}))}catch{}}),{rootMargin:'3000px'});
   document.querySelectorAll('[data-foto]').forEach(i=>ojo.observe(i));
 };
+setInterval(caduca,6e4);
 const ver=async(li,v)=>{
   const b=$('.ver',li);b.disabled=true;b.innerHTML='<b>Cargando…</b>';
   try{
@@ -121,40 +125,23 @@ const manda=async(accion,v)=>{ // true si GitHub lo ha apuntado
 };
 const pide=(luego,msg='')=>{pedido=luego;$('dialog .fallo').textContent=msg;$('dialog').showModal()};
 const conLlave=f=>{const g=()=>f().catch(e=>{if(e.message!=='llave')throw e;pide(g,'GitHub no acepta esa llave. Revisa el repositorio y el permiso Issues.')});guarda.lee('gh')?g():pide(g)};
-const programa=v=>conLlave(async()=>{
-  const li=ficha(v.id),b=$('.boton',li);b.disabled=true;b.textContent='Enviando…';$('.fallo',li)?.remove();
-  try{if(await manda('Programar',v))return}catch(e){pon(v.id,'Desprogramar');throw e}
-  pon(v.id,'Desprogramar');b.insertAdjacentHTML('afterend','<p class="fallo" role="alert">No se ha podido enviar. Prueba otra vez.</p>');
-});
-let accion='',nota='';const elegidos=()=>VIDEOS.filter(v=>$('.elegir[aria-pressed=true]',ficha(v.id)||document.createElement('i')));
-const barra=()=>{
-  const n=accion&&elegidos().length,mal=a=>a==='Eliminar'?' mal':'';$('.barra').hidden=false;
-  $('.barra').innerHTML=accion
-    ?`<p role="status">${esc(nota||(n?{Programar:'Salen el día que pone encima.',Desprogramar:'Se quitan de lo que va a salir y siguen aquí.',Eliminar:'Desaparecen de aquí y ya no salen en redes.'}[accion]:'Toca los vídeos que quieras '+accion.toLowerCase()+'.'))}</p><div><button class="boton${mal(accion)}${mal(accion)&&' fuerte'}" data-hazlo ${n?'':'disabled'}>${accion}${n?` ${n} ${n>1?'vídeos':'vídeo'}`:''}</button><button class="boton plano" data-deja>Cancelar</button></div>`
-    :`${nota?`<p role="status">${esc(nota)}</p>`:''}<div>${['Programar','Desprogramar','Eliminar'].map(a=>`<button class="boton plano${mal(a)}" data-modo="${a}">${a}</button>`).join('')}</div>`;
-  nota='';
-};
-const modo=a=>{
-  accion=a;document.querySelectorAll('video').forEach(v=>v.pause());$('#rejilla').classList.toggle('elige',!!a);
-  document.querySelectorAll('[data-id]').forEach(li=>{li.classList.toggle('vale',a==='Eliminar'||a==='Desprogramar'===li.classList.contains('si'));$('.elegir',li).setAttribute('aria-pressed',false)});barra();
-};
-$('.barra').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.modo)return modo(b.dataset.modo);
-  if('deja' in b.dataset)return modo('');
-  const a=accion;conLlave(async()=>{
-    const l=elegidos();let mal=0;document.querySelectorAll('.barra button').forEach(x=>x.disabled=true);
-    for(const [i,v] of l.entries()){$('.barra p').textContent=`Enviando ${i+1} de ${l.length}…`;
-      try{if(await manda(a,v)){const li=ficha(v.id);li&&$('.elegir',li).setAttribute('aria-pressed',false)}else mal++}catch(e){barra();throw e}}
-    if(mal){nota=`${mal} no se ${mal>1?'han':'ha'} podido enviar. Prueba otra vez.`;barra()}else{nota='Hecho.';modo('')}
-  });
+const actua=(accion,v)=>conLlave(async()=>{
+  const li=ficha(v.id);if(!li)return;
+  const antes=li.classList.contains('si')?'Programar':'Desprogramar';
+  li.querySelectorAll('.acciones button').forEach(b=>{b.disabled=true;if(b.dataset.accion===accion)b.textContent='Enviando…'});$('.fallo',li)?.remove();
+  try{if(await manda(accion,v))return}catch(e){pon(v.id,antes);throw e}
+  pon(v.id,antes);$('.acciones',li).insertAdjacentHTML('beforeend','<p class="fallo" role="alert">No se ha podido enviar. Prueba otra vez.</p>');
 });
 $('#guardar').addEventListener('click',()=>{const t=$('#llave').value.trim();if(!t){$('dialog .fallo').textContent='Pega la llave primero.';return}guarda.pon('gh',t);$('#llave').value='';$('dialog').close();pedido()});
 $('#rejilla').addEventListener('click',e=>{
   const li=e.target.closest('li'),v=li&&VIDEOS.find(x=>x.id===li.dataset.id);if(!v)return;
-  const el=e.target.closest('.elegir');
-  if(el){el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');barra()}
-  else if(e.target.closest('.ver'))ver(li,v);else if(e.target.closest('[data-p]'))programa(v);
+  if(e.target.closest('.ver'))return ver(li,v);
+  const b=e.target.closest('[data-accion]');if(!b)return;
+  if(b.dataset.accion==='Eliminar'&&!b.classList.contains('seguro')){ // el segundo toque confirma
+    b.classList.add('seguro');b.textContent='¿Seguro? Eliminar';
+    setTimeout(()=>{if(b.isConnected&&!b.disabled){b.classList.remove('seguro');b.textContent='Eliminar'}},4000);return;
+  }
+  actua(b.dataset.accion,v);
 });
 const apuntado=async()=>{ // lo último que se tocó con cada vídeo, desde cualquier aparato
   if(!guarda.lee('gh'))return;
