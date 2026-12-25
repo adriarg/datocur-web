@@ -10,10 +10,10 @@
 --suave:light-dark(#59626f,#a0a9b6);--raya:light-dark(#c9cfd8,#39414c);--si:light-dark(#0f7a43,#4fd08c);--mal:light-dark(#b3261e,#ff8a7a)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.4 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:16px 12px 56px}
+main{max-width:1000px;margin:0 auto;padding:16px 12px 130px}
 h1{font-size:22px;margin:4px 0 14px}
 #rejilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-@media(min-width:700px){#rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}main{padding:24px 20px 72px}}
+@media(min-width:700px){#rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}main{padding:24px 20px 140px}}
 li{display:flex;flex-direction:column}
 .cuando{font-weight:700;font-size:15px;margin:0 0 6px}
 .cuando span{font-weight:400;color:var(--suave)}
@@ -30,6 +30,21 @@ h2{font-size:15px;font-weight:600;line-height:1.3;margin:8px 0;overflow-wrap:any
 .boton{margin-top:auto;min-height:46px;width:100%;padding:8px 12px;border:0;border-radius:8px;background:var(--tinta);color:var(--fondo);font:600 16px system-ui;cursor:pointer}
 .si .boton{background:none;color:var(--si);border:1px solid var(--si);cursor:default}
 .boton:disabled{opacity:1}
+.barra{position:fixed;inset:auto 0 0;z-index:3;background:var(--hoja);border-top:1px solid var(--raya);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.barra>div{max-width:976px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.barra .boton{margin:0;font-size:15px;padding:8px 6px}
+.barra p{margin:0 auto 8px;max-width:976px;font-size:15px}
+.barra .mal{background:none;color:var(--mal);border:1px solid var(--mal)}
+.barra .mal.fuerte{background:#b3261e;color:#fff}
+.barra .boton:disabled{opacity:.45;cursor:default}
+.elige li:not(.vale){opacity:.35}
+.elige li>.boton{visibility:hidden}
+.elegir{display:none;position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;border-radius:10px;background:none;cursor:pointer}
+.elige .vale .elegir{display:block}
+.elige .tic{display:none}
+.elegir::after{content:"";position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#0007;box-shadow:0 0 4px #0009;box-sizing:border-box}
+.elegir[aria-pressed=true]{box-shadow:inset 0 0 0 5px #2f7bff}
+.elegir[aria-pressed=true]::after{background:#2f7bff}
 .fallo{color:var(--mal);font-size:14px;margin:6px 0 0}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 form{max-width:420px}
@@ -48,6 +63,7 @@ a{color:inherit}
 <div id="aviso"></div>
 <ul id="rejilla"></ul>
 </main>
+<div class="barra" hidden></div>
 <dialog aria-labelledby="t"><form method="dialog">
 <h2 id="t">Conectar el botón (solo una vez)</h2>
 <ol>
@@ -59,7 +75,7 @@ a{color:inherit}
 </ol>
 <label for="llave">Llave</label><input id="llave" type="password" autocomplete="off" placeholder="github_pat_…">
 <p class="fallo" role="alert"></p>
-<button class="boton" id="guardar" type="button">Guardar y programar</button>
+<button class="boton" id="guardar" type="button">Guardar</button>
 <button class="boton plano" value="no">Ahora no</button>
 </form></dialog>
 <script>
@@ -75,10 +91,15 @@ const abre=async nombre=>{
   const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},llave,b.slice(12));
 };
 const fecha=c=>{const d=new Date(c.replace(' ','T')).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'});return `${d[0].toUpperCase()+d.slice(1)} <span>· ${c.slice(11)}</span>`};
-const marca=id=>{const li=$(`[data-id="${CSS.escape(id)}"]`);if(!li)return;li.classList.add('si');const b=$('.boton',li);b.textContent='Programado';b.disabled=true;$('.fallo',li)?.remove()};
+const ficha=id=>$(`[data-id="${CSS.escape(id)}"]`);
+const pon=(id,accion)=>{ // Programar | Desprogramar | Eliminar
+  const li=ficha(id);if(!li)return;
+  if(accion==='Eliminar'){li.remove();return}
+  const si=accion==='Programar',b=$('.boton',li);li.classList.toggle('si',si);b.textContent=si?'Programado':'Programar';b.disabled=si;$('.fallo',li)?.remove();
+};
 const pinta=()=>{
-  $('#rejilla').innerHTML=VIDEOS.map(v=>`<li data-id="${esc(v.id)}"><p class="cuando">${fecha(v.cuando)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button></div><h2>${esc(v.nombre)}</h2><button class="boton" data-p>Programar</button></li>`).join('');
-  VIDEOS.filter(v=>v.aprobado).forEach(v=>marca(v.id));
+  $('#rejilla').innerHTML=VIDEOS.map(v=>`<li data-id="${esc(v.id)}"><p class="cuando">${fecha(v.cuando)}</p><div class="marco"><img alt="" data-foto="${esc(v.foto)}">${TIC}<button class="ver" aria-label="Ver ${esc(v.nombre)}">${PLAY}</button><button class="elegir" aria-pressed="false" aria-label="Elegir ${esc(v.nombre)}"></button></div><h2>${esc(v.nombre)}</h2><button class="boton" data-p>Programar</button></li>`).join('');
+  VIDEOS.filter(v=>v.aprobado).forEach(v=>pon(v.id,'Programar'));barra();
   const ojo=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);try{e.target.src=URL.createObjectURL(new Blob([await abre(e.target.dataset.foto)],{type:'image/jpeg'}))}catch{}}),{rootMargin:'600px'});
   document.querySelectorAll('[data-foto]').forEach(i=>ojo.observe(i));
 };
@@ -92,29 +113,60 @@ const ver=async(li,v)=>{
   }catch{b.disabled=false;b.innerHTML=PLAY+'<b>No carga. Toca otra vez.</b>'}
 };
 const gh=(url,o={})=>fetch(url,{...o,headers:{Authorization:'Bearer '+guarda.lee('gh'),Accept:'application/vnd.github+json'}});
-const programa=async v=>{
-  const li=$(`[data-id="${CSS.escape(v.id)}"]`),b=$('.boton',li);b.disabled=true;b.textContent='Enviando…';$('.fallo',li)?.remove();
-  let r;try{r=await gh(REPO,{method:'POST',body:JSON.stringify({title:'Programar '+v.id,body:`${v.nombre}\n${v.cuando}`})})}catch{}
-  if(r?.status===201){marca(v.id);return}
-  b.disabled=false;b.textContent='Programar';
-  if([401,403,404].includes(r?.status)){guarda.quita('gh');pide(v,'GitHub no acepta esa llave. Revisa el repositorio y el permiso Issues.');return}
-  b.insertAdjacentHTML('afterend','<p class="fallo" role="alert">No se ha podido enviar. Prueba otra vez.</p>');
+const manda=async(accion,v)=>{ // true si GitHub lo ha apuntado
+  let r;try{r=await gh(REPO,{method:'POST',body:JSON.stringify({title:accion+' '+v.id,body:`${v.nombre}\n${v.cuando}`})})}catch{}
+  if(r?.status===201){pon(v.id,accion);return true}
+  if([401,403,404].includes(r?.status)){guarda.quita('gh');throw Error('llave')}
+  return false;
 };
-const pide=(v,msg='')=>{pedido=v;$('dialog .fallo').textContent=msg;$('dialog').showModal()};
-$('#guardar').addEventListener('click',()=>{const t=$('#llave').value.trim();if(!t){$('dialog .fallo').textContent='Pega la llave primero.';return}guarda.pon('gh',t);$('#llave').value='';$('dialog').close();programa(pedido)});
+const pide=(luego,msg='')=>{pedido=luego;$('dialog .fallo').textContent=msg;$('dialog').showModal()};
+const conLlave=f=>{const g=()=>f().catch(e=>{if(e.message!=='llave')throw e;pide(g,'GitHub no acepta esa llave. Revisa el repositorio y el permiso Issues.')});guarda.lee('gh')?g():pide(g)};
+const programa=v=>conLlave(async()=>{
+  const li=ficha(v.id),b=$('.boton',li);b.disabled=true;b.textContent='Enviando…';$('.fallo',li)?.remove();
+  try{if(await manda('Programar',v))return}catch(e){pon(v.id,'Desprogramar');throw e}
+  pon(v.id,'Desprogramar');b.insertAdjacentHTML('afterend','<p class="fallo" role="alert">No se ha podido enviar. Prueba otra vez.</p>');
+});
+let accion='',nota='';const elegidos=()=>VIDEOS.filter(v=>$('.elegir[aria-pressed=true]',ficha(v.id)||document.createElement('i')));
+const barra=()=>{
+  const n=accion&&elegidos().length,mal=a=>a==='Eliminar'?' mal':'';$('.barra').hidden=false;
+  $('.barra').innerHTML=accion
+    ?`<p role="status">${esc(nota||(n?{Programar:'Salen el día que pone encima.',Desprogramar:'Se quitan de lo que va a salir y siguen aquí.',Eliminar:'Desaparecen de aquí y ya no salen en redes.'}[accion]:'Toca los vídeos que quieras '+accion.toLowerCase()+'.'))}</p><div><button class="boton${mal(accion)}${mal(accion)&&' fuerte'}" data-hazlo ${n?'':'disabled'}>${accion}${n?` ${n} ${n>1?'vídeos':'vídeo'}`:''}</button><button class="boton plano" data-deja>Cancelar</button></div>`
+    :`${nota?`<p role="status">${esc(nota)}</p>`:''}<div>${['Programar','Desprogramar','Eliminar'].map(a=>`<button class="boton plano${mal(a)}" data-modo="${a}">${a}</button>`).join('')}</div>`;
+  nota='';
+};
+const modo=a=>{
+  accion=a;document.querySelectorAll('video').forEach(v=>v.pause());$('#rejilla').classList.toggle('elige',!!a);
+  document.querySelectorAll('[data-id]').forEach(li=>{li.classList.toggle('vale',a==='Eliminar'||a==='Desprogramar'===li.classList.contains('si'));$('.elegir',li).setAttribute('aria-pressed',false)});barra();
+};
+$('.barra').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.modo)return modo(b.dataset.modo);
+  if('deja' in b.dataset)return modo('');
+  const a=accion;conLlave(async()=>{
+    const l=elegidos();let mal=0;document.querySelectorAll('.barra button').forEach(x=>x.disabled=true);
+    for(const [i,v] of l.entries()){$('.barra p').textContent=`Enviando ${i+1} de ${l.length}…`;
+      try{if(await manda(a,v)){const li=ficha(v.id);li&&$('.elegir',li).setAttribute('aria-pressed',false)}else mal++}catch(e){barra();throw e}}
+    if(mal){nota=`${mal} no se ${mal>1?'han':'ha'} podido enviar. Prueba otra vez.`;barra()}else{nota='Hecho.';modo('')}
+  });
+});
+$('#guardar').addEventListener('click',()=>{const t=$('#llave').value.trim();if(!t){$('dialog .fallo').textContent='Pega la llave primero.';return}guarda.pon('gh',t);$('#llave').value='';$('dialog').close();pedido()});
 $('#rejilla').addEventListener('click',e=>{
   const li=e.target.closest('li'),v=li&&VIDEOS.find(x=>x.id===li.dataset.id);if(!v)return;
-  if(e.target.closest('.ver'))ver(li,v);else if(e.target.closest('[data-p]'))guarda.lee('gh')?programa(v):pide(v);
+  const el=e.target.closest('.elegir');
+  if(el){el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');barra()}
+  else if(e.target.closest('.ver'))ver(li,v);else if(e.target.closest('[data-p]'))programa(v);
 });
-const aprobados=async()=>{ // así el tic sale en cualquier aparato
+const apuntado=async()=>{ // lo último que se tocó con cada vídeo, desde cualquier aparato
   if(!guarda.lee('gh'))return;
-  for(let p=1;p<10;p++){const r=await gh(`${REPO}?state=all&per_page=100&page=${p}`,{cache:'no-store'});if(!r.ok)return;const l=await r.json();
-    l.filter(i=>i.title.startsWith('Programar ')&&i.state_reason!=='not_planned').forEach(i=>marca(i.title.slice(10)));if(l.length<100)return}
+  const visto=new Set();
+  for(let p=1;p<20;p++){const r=await gh(`${REPO}?state=all&per_page=100&page=${p}`,{cache:'no-store'});if(!r.ok)return;const l=await r.json();
+    for(const i of l){const [,a,id]=i.title.match(/^(Programar|Desprogramar|Eliminar) (\S+)$/)||[];if(!a||i.state_reason==='not_planned'||visto.has(id))continue;visto.add(id);pon(id,a)}
+    if(l.length<100)return}
 };
 const entra=async clave=>{
   llave=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(clave)),'AES-GCM',false,['decrypt']);
   VIDEOS=JSON.parse(new TextDecoder().decode(await abre('datos.bin')));
-  guarda.pon('clave',clave);$('#aviso').innerHTML='';pinta();aprobados().catch(()=>{});
+  guarda.pon('clave',clave);$('#aviso').innerHTML='';pinta();apuntado().catch(()=>{});
 };
 const puerta=msg=>{
   $('#aviso').innerHTML=`<form><label for="c">Clave</label><input id="c" type="password" autocomplete="current-password"><p class="fallo" role="alert">${msg}</p><button class="boton">Entrar</button></form>`;
