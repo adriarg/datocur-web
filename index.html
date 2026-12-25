@@ -137,6 +137,10 @@ footer{padding:40px 0 30px;font-size:13px;color:var(--gris)}
 footer p+p{margin-top:8px}
 
 /* botón fijo abajo en móvil */
+.cuenta{background:var(--tinta);color:var(--crema);border-radius:18px;padding:14px 18px;margin:0 0 18px;text-align:center;max-width:440px}
+.cuenta b{color:var(--amarillo)}
+.reloj{font-size:clamp(26px,8vw,36px);font-weight:900;color:var(--amarillo);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reloj:empty{display:none}
 .fijo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);color:var(--crema);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s}
 .fijo.ver{transform:none}
 .fijo .boton{white-space:nowrap;font-size:16px;padding:12px 18px;box-shadow:0 4px 0 var(--coral-osc)}
@@ -181,9 +185,10 @@ footer p+p{margin-top:8px}
       <span class="etiqueta">Para Claude · Windows y Mac</span>
       <h1>Le escribes un tema.<br><span class="marca-txt">Claude te devuelve el reel terminado.</span></h1>
       <p class="sub">Guion, voz, animación, música, portada y texto del post. Y, si quieres, se publica solo cada día en Instagram, TikTok y YouTube. Tú solo escribes una frase y das el ok.</p>
+      <div class="cuenta" data-oferta><p><b>Oferta de Navidad: 9,99 €</b> hasta el 6 de enero. Después, 39,99 €.</p><p class="reloj" data-reloj role="timer"></p></div>
       <a class="boton" href="#precio" data-comprar>Lo quiero por 9,99 € →</a>
       <a class="enlace2" href="#muestra" data-ver-muestra>o prueba antes la muestra ↓</a>
-      <p class="nota"><b>Oferta de lanzamiento:</b> 9,99 €, pago único · Lo descargas al momento · <b>14 días para devolverlo</b> si no te convence.</p>
+      <p class="nota">9,99 €, pago único · Lo descargas al momento · <b>14 días para devolverlo</b> si no te convence.</p>
       <div class="pastillas"><span>🎙️ Voz</span><span>🎬 Animación</span><span>🎵 Música</span><span>🖼️ Portada</span><span>📅 Publicación</span></div>
     </div>
     <div class="movil">
@@ -356,7 +361,7 @@ footer p+p{margin-top:8px}
   <div class="env">
     <h2 style="text-align:center">Tu piloto automático de reels</h2>
     <div class="ficha">
-      <span class="lanz">Oferta de lanzamiento</span>
+      <span class="lanz" data-oferta>Oferta de Navidad</span>
       <p class="cifra">9,99 €</p><p class="unico">pago único</p>
       <ul>
         <li>La carpeta completa lista para Claude</li>
@@ -367,6 +372,7 @@ footer p+p{margin-top:8px}
         <li>Úsalo para tus cuentas o las de tus clientes</li>
         <li><b>14 días para devolverlo si no te convence</b></li>
       </ul>
+      <div class="cuenta" data-oferta><p><b>Oferta de Navidad: 9,99 €</b> hasta el 6 de enero. Después, 39,99 €.</p><p class="reloj" data-reloj role="timer"></p></div>
       <a class="boton" href="#precio" data-comprar>Comprar por 9,99 € →</a>
       <p class="letra">Descarga inmediata en un archivo zip. Tienes 14 días: si no te convence, escríbeme y te devuelvo el dinero, sin preguntas. Y si el archivo no funciona, lo arreglo.</p>
       <p class="necesitas"><b>Lo que necesitas:</b> Claude con plan Pro o superior (desde 20 $/mes) y ElevenLabs de pago (desde 5 $/mes), en un ordenador Windows o Mac. Buffer y GitHub, opcionales (con su plan básico basta).</p>
@@ -399,12 +405,29 @@ footer p+p{margin-top:8px}
   </div>
 </footer>
 
-<div class="fijo" id="fijo"><span><b>Oferta: 9,99 €</b> · 14 días para devolverlo</span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
+<div class="fijo" id="fijo"><span><b>9,99 €</b> <span data-oferta>hasta el 6 de enero</span></span><a class="boton" href="#precio" data-comprar>Lo quiero →</a></div>
 
 <script>
 // Muestras de estilos: se reproducen solas (sin sonido) solo cuando se ven
 const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 });
 document.querySelectorAll("video[data-auto]").forEach(v => io.observe(v));
+
+// Oferta de Navidad: el reloj marca la fecha de verdad. Al acabar, la web pasa sola a 39,99 €; en Payhip hay que subirlo a mano.
+const FIN = new Date("2027-01-07T00:00:00+01:00");
+function reloj() {
+  const q = Math.ceil((FIN - Date.now()) / 1000);
+  if (q > 0) {
+    const d = Math.floor(q / 86400), h = [q % 86400 / 3600, q % 3600 / 60, q % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
+    document.querySelectorAll("[data-reloj]").forEach(e => e.textContent = (d ? d + (d > 1 ? " días " : " día ") : "") + h);
+    return;
+  }
+  clearInterval(tic);
+  document.querySelectorAll("[data-oferta]").forEach(e => e.remove());
+  const t = document.createTreeWalker(document.querySelector("main").parentNode, NodeFilter.SHOW_TEXT);
+  while (t.nextNode()) if (t.currentNode.parentNode.tagName !== "SCRIPT") t.currentNode.data = t.currentNode.data.replace("9,99 €", "39,99 €");
+}
+const tic = setInterval(reloj, 1000);
+reloj();
 
 // Enlace de compra de Payhip: cámbialo aquí y vale para todos los botones
 const PAYHIP = "https://payhip.com/b/Mky8W";
