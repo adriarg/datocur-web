@@ -164,6 +164,7 @@ footer p+p{margin-top:8px}
 .muestra .ficha{box-shadow:10px 10px 0 var(--coral);text-align:left}
 .muestra .boton{background:var(--tinta);box-shadow:0 6px 0 #000;width:100%}
 [hidden]{display:none!important}
+[data-cifra]{font-style:inherit}
 </style>
 </head>
 <body>
@@ -188,7 +189,7 @@ footer p+p{margin-top:8px}
       <div class="pastillas"><span>🎙️ Voz</span><span>🎬 Animación</span><span>🎵 Música</span><span>🖼️ Portada</span><span>📅 Publicación</span></div>
     </div>
     <div class="movil">
-      <span class="sello">28.021 vistas</span>
+      <span class="sello"><i data-cifra="teatro">28.041</i> vistas</span>
       <video id="v-heroe" src="demo-teatro.mp4" poster="demo-teatro.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de muestra hecho con el sistema"></video>
       <button class="sonar" type="button" data-sonido="v-heroe">🔊 Con sonido</button>
     </div>
@@ -200,12 +201,12 @@ footer p+p{margin-top:8px}
     <h2>Los números de <span style="color:var(--amarillo)">@datocur</span></h2>
     <p class="sub" style="color:#cfc5b6">Nuestra cuenta se hace sola con esta misma carpeta. Yo solo escribo el tema y digo «ok».</p>
     <div class="cifras">
-      <div><b>137.000</b><span>vistas en 4 semanas entre Instagram, TikTok y YouTube</span></div>
-      <div><b>28.021</b><span>vistas en un solo reel, el de las colas del baño</span></div>
-      <div><b>14.624</b><span>vistas y 71 guardados en el del ojo dominante</span></div>
+      <div><b data-cifra="total">173.488</b><span>vistas desde el 20 de noviembre entre Instagram, TikTok y YouTube</span></div>
+      <div><b data-cifra="teatro">28.041</b><span>vistas en un solo reel, el de las colas del baño</span></div>
+      <div><b data-cifra="ojo">14.884</b><span>vistas y <i data-cifra="guardados">71</i> guardados en el del ojo dominante</span></div>
       <div><b>1 al día</b><span>vídeos publicados solos desde el 20 de noviembre</span></div>
     </div>
-    <p class="letra">Datos de Buffer del 20 nov al 18 dic de 2026. Son los números de nuestra cuenta, no una promesa: lo que crezca la tuya depende de tus temas y de las redes.</p>
+    <p class="letra">Datos de Buffer del 20 nov de 2026 al <span data-cifra="fecha">28 dic de 2026</span>. Son los números de nuestra cuenta, no una promesa: lo que crezca la tuya depende de tus temas y de las redes.</p>
   </div>
 </section>
 
@@ -242,9 +243,9 @@ footer p+p{margin-top:8px}
     <h2>Vídeos hechos con <span style="color:var(--amarillo)">esta misma carpeta</span></h2>
     <p class="sub">Hechos de principio a fin por Claude con este sistema, para la cuenta @datocur. Toca uno para verlo con sonido.</p>
     <div class="fila">
-      <figure><div class="movil"><video id="v4" src="demo-teatro.mp4" poster="demo-teatro.jpg" playsinline preload="none" controls aria-label="Las colas del baño en el teatro"></video></div><figcaption>Las colas del baño · 28.021 vistas</figcaption></figure>
+      <figure><div class="movil"><video id="v4" src="demo-teatro.mp4" poster="demo-teatro.jpg" playsinline preload="none" controls aria-label="Las colas del baño en el teatro"></video></div><figcaption>Las colas del baño · <i data-cifra="teatro">28.041</i> vistas</figcaption></figure>
       <figure><div class="movil"><video id="v2" src="demo-mando.mp4" poster="demo-mando.jpg" playsinline preload="none" controls aria-label="La luz invisible del mando de la tele"></video></div><figcaption>La luz invisible del mando</figcaption></figure>
-      <figure><div class="movil"><video id="v3" src="demo-ojo.mp4" poster="demo-ojo.jpg" playsinline preload="none" controls aria-label="¿Cuál es tu ojo dominante?"></video></div><figcaption>Tu ojo dominante · 14.624 vistas</figcaption></figure>
+      <figure><div class="movil"><video id="v3" src="demo-ojo.mp4" poster="demo-ojo.jpg" playsinline preload="none" controls aria-label="¿Cuál es tu ojo dominante?"></video></div><figcaption>Tu ojo dominante · <i data-cifra="ojo">14.884</i> vistas</figcaption></figure>
       <figure><div class="movil"><video id="v1" src="demo-avion.mp4" poster="demo-avion.jpg" playsinline preload="none" controls aria-label="¿Carga más rápido el móvil en modo avión?"></video></div><figcaption>¿Carga más rápido en modo avión?</figcaption></figure>
     </div>
   </div>
